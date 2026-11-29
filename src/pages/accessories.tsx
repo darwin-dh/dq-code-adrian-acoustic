@@ -15,7 +15,7 @@ const steps = ['Identifica tu modelo', 'Consulta la compatibilidad', 'Completa t
 export default function AccessoriesPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-[linear-gradient(90deg,#dfe3d6_0%,#e6e6dc_45%,#efe9e0_100%)]">
+      <section className="relative overflow-hidden bg-linear-to-r from-hero-sage via-hero-mist via-45% to-hero-sand">
         <img
           src="/img/accesorios-hero.jpg"
           alt="Mini Gala sobre un soporte Stand en una sala luminosa"
@@ -57,7 +57,7 @@ function AccessoryRow({ item }: { item: Accessory }) {
   const [qty, setQty] = useState(1);
   const hasVariants = Boolean(item.variants);
   return (
-    <article className="grid items-center gap-8 rounded-xl border border-[#e0cdbd] bg-white/50 p-3 lg:grid-cols-[1.1fr_1fr] lg:pr-8">
+    <article className="grid items-center gap-8 rounded-xl border border-copper-line bg-white/50 p-3 lg:grid-cols-[1.1fr_1fr] lg:pr-8">
       <ProductGallery images={item.gallery} aspect="aspect-[726/330]" />
       <div className="px-3 pb-4 lg:px-0 lg:pb-0">
         <p className="eyebrow">{item.eyebrow}</p>

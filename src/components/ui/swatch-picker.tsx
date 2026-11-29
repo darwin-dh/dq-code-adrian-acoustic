@@ -30,9 +30,8 @@ export function SwatchPicker({ finishes, value, onChange, showLabels = false, to
               className={cn(
                 'grid size-11 place-items-center rounded-full border-2 transition-all group-hover:scale-105',
                 tone === 'dark' ? 'border-white/85' : 'border-input',
-                checked && (tone === 'dark'
-                  ? 'shadow-[0_0_0_3px_#262626,0_0_0_5px_#b4643a]'
-                  : 'shadow-[0_0_0_3px_#faf9f7,0_0_0_5px_#b4643a]')
+                checked && 'ring-2 ring-copper ring-offset-3',
+                checked && (tone === 'dark' ? 'ring-offset-charcoal' : 'ring-offset-background')
               )}
             >
               {checked && showLabels && <Check className="size-4 text-white drop-shadow" strokeWidth={3} />}

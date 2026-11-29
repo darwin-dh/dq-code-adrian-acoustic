@@ -6,7 +6,7 @@ const badgeVariants = cva('inline-flex items-center rounded-full px-3 py-1 text-
   variants: {
     variant: {
       default: 'bg-copper text-white',
-      soft: 'bg-copper-soft text-[#6b3a1e]',
+      soft: 'bg-copper-soft text-copper-ink',
       outline: 'border border-border bg-white text-foreground',
     },
   },

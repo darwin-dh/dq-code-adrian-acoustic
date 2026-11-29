@@ -7,7 +7,7 @@ import type { Product } from '@/data/types';
 export function ProductCard({ product }: { product: Product }) {
   const href = productHref(product);
   return (
-    <article className="group flex animate-fade-up flex-col overflow-hidden rounded-md border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(40,30,20,.28)]">
+    <article className="group flex animate-fade-up flex-col overflow-hidden rounded-md border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover">
       <Link to={href} className="relative block aspect-[256/183] overflow-hidden bg-muted" tabIndex={-1} aria-hidden="true">
         <img src={product.image} alt="" loading="lazy" className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
         {product.badge && <Badge className="absolute top-3 right-3">{product.badge}</Badge>}

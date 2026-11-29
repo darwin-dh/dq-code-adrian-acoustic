@@ -99,7 +99,7 @@ function AccessoryDetail({ item }: { item: Accessory }) {
           <h2 className="mb-5 text-[clamp(30px,3vw,40px)]">Compara las opciones</h2>
           <div className="overflow-x-auto rounded-md border border-input">
             <table className="w-full min-w-[340px] border-collapse text-[clamp(16px,1.5vw,19px)]">
-              <thead className="bg-[#eeeae4]">
+              <thead className="bg-stone">
                 <tr>
                   <th className="px-3 py-3 text-left font-bold text-foreground sm:px-6">Longitud</th>
                   {v.versions.map((ver) => (

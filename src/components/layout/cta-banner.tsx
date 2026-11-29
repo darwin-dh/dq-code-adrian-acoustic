@@ -20,7 +20,7 @@ export function CtaBanner({ title, text, action, to, tone = 'stone', icon = fals
       <div
         className={cn(
           'flex flex-wrap items-center justify-between gap-5 rounded-xl px-[clamp(20px,3vw,32px)] py-6',
-          tone === 'stone' && 'bg-[#efebe5]',
+          tone === 'stone' && 'bg-stone',
           tone === 'blush' && 'bg-copper-soft/70',
           dark && 'relative overflow-hidden bg-charcoal py-10 text-white'
         )}
@@ -43,9 +43,9 @@ export function CtaBanner({ title, text, action, to, tone = 'stone', icon = fals
           )}
         </Link>
         {dark && (
-          <svg aria-hidden="true" viewBox="0 0 400 120" className="pointer-events-none absolute right-0 bottom-0 w-[45%] opacity-40">
+          <svg aria-hidden="true" viewBox="0 0 400 120" className="pointer-events-none absolute right-0 bottom-0 w-[45%] text-copper opacity-40">
             {[0, 1, 2, 3, 4].map((i) => (
-              <path key={i} d={`M0 ${110 - i * 6} C 120 ${70 - i * 8}, 260 ${130 - i * 4}, 400 ${40 - i * 6}`} fill="none" stroke="#b4643a" strokeWidth="1" />
+              <path key={i} d={`M0 ${110 - i * 6} C 120 ${70 - i * 8}, 260 ${130 - i * 4}, 400 ${40 - i * 6}`} fill="none" stroke="currentColor" strokeWidth="1" />
             ))}
           </svg>
         )}

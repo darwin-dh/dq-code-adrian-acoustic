@@ -31,6 +31,22 @@
   --color-charcoal: #262626;
   --color-charcoal-2: #2c2c2c;
   --color-sage: #d5dccb;
+  --color-pill-hover: #e4dfd9;
+  --color-copper-ink: #6b3a1e;      /* texto sobre copper-soft (badge suave) */
+  --color-copper-line: #e0cdbd;     /* borde cálido de las tarjetas de accesorios */
+
+  /* Texto y líneas sobre fondos carbón (footer, banda Mini Gala) */
+  --color-on-dark: #ecebe8;
+  --color-on-dark-muted: #d8d5d0;
+  --color-on-dark-subtle: #a8a39c;
+  --color-on-dark-line: #555555;
+
+  /* Degradado del banner de Accesorios */
+  --color-hero-sage: #dfe3d6;
+  --color-hero-mist: #e6e6dc;
+  --color-hero-sand: #efe9e0;
+
+  --shadow-card-hover: 0 18px 40px -18px rgb(40 30 20 / 0.28);
 
   --radius-sm: 6px;
   --radius-md: 8px;

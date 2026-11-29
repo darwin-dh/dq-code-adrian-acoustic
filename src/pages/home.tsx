@@ -57,7 +57,7 @@ export default function HomePage() {
       <Catalog />
 
       {/* Mini Gala */}
-      <section className="bg-charcoal pb-11 text-[#ecebe8] md:py-7" aria-labelledby="mg-title">
+      <section className="bg-charcoal pb-11 text-on-dark md:py-7" aria-labelledby="mg-title">
         <div className="mx-auto grid items-center gap-7 md:container-page md:grid-cols-[48%_1fr] md:gap-[clamp(32px,7vw,100px)]">
           <figure className="aspect-[421/256] overflow-hidden md:rounded-sm">
             <img src="/img/mini-gala-banner.jpg" alt="Mini Gala color crema con una maceta de flores" loading="lazy" className="size-full object-cover" />
@@ -69,9 +69,9 @@ export default function HomePage() {
               <br />
               transforma tu espacio.
             </h2>
-            <p className="text-[17px] text-[#d8d5d0]">Explora sus acabados y encuentra el que va contigo.</p>
+            <p className="text-[17px] text-on-dark-muted">Explora sus acabados y encuentra el que va contigo.</p>
             <p className="mt-7 mb-3.5 text-sm font-semibold">
-              Acabados de referencia <span className="font-medium text-[#a8a39c]">· {finish}</span>
+              Acabados de referencia <span className="font-medium text-on-dark-subtle">· {finish}</span>
             </p>
             <SwatchPicker finishes={miniGala.finishes!} value={finish} onChange={setFinish} tone="dark" />
             <Link to="/productos/mini-gala" className={cn(buttonVariants({ variant: 'accent' }), 'mt-8')}>

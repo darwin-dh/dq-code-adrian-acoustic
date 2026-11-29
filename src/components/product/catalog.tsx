@@ -40,7 +40,7 @@ export function Catalog({ title = 'Encuentra tu próximo altavoz.' }: { title?: 
               onClick={() => setFilter(p.slug)}
               className={cn(
                 'h-11 shrink-0 cursor-pointer rounded-full px-6 text-[15px] font-semibold transition-colors sm:min-w-[116px]',
-                filter === p.slug ? 'bg-copper text-white' : 'bg-pill text-foreground hover:bg-[#e4dfd9]'
+                filter === p.slug ? 'bg-copper text-white' : 'bg-pill text-foreground hover:bg-pill-hover'
               )}
             >
               {p.name}
@@ -59,7 +59,7 @@ export function Catalog({ title = 'Encuentra tu próximo altavoz.' }: { title?: 
               placeholder="Buscar modelo"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="flex-1 bg-transparent text-[15px] text-foreground outline-none placeholder:text-[#9a948d]"
+              className="flex-1 bg-transparent text-[15px] text-foreground outline-none placeholder:text-muted-foreground"
             />
           </label>
         </div>
