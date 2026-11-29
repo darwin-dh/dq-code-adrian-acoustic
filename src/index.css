@@ -1,0 +1,77 @@
+@import 'tailwindcss';
+
+/* ==========================================================
+   Tokens de diseño: Adrian Acoustics
+   Compatible con shadcn/ui (background, foreground, primary...)
+   más los colores de marca (stone, copper, charcoal).
+   ========================================================== */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-background: #faf9f7;
+  --color-foreground: #1e1e1e;
+  --color-muted: #f0ece6;
+  --color-muted-foreground: #6e6862;
+  --color-border: #e4dfd8;
+  --color-input: #ddd7cf;
+  --color-ring: #b4643a;
+  --color-card: #ffffff;
+  --color-primary: #2b2b2b;
+  --color-primary-foreground: #ffffff;
+  --color-accent: #b4643a;
+  --color-accent-foreground: #ffffff;
+  --color-text: #3d3a36;
+
+  --color-stone: #f0ece6;
+  --color-stone-2: #f5efe8;
+  --color-pill: #eeebe7;
+  --color-copper: #b4643a;
+  --color-copper-dark: #9a532e;
+  --color-copper-soft: #f6e6db;
+  --color-charcoal: #262626;
+  --color-charcoal-2: #2c2c2c;
+  --color-sage: #d5dccb;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --animate-fade-up: fade-up 0.5s ease-out both;
+  --animate-hero-in: hero-in 1.2s ease-out both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+  }
+  @keyframes hero-in {
+    from { opacity: 0.6; transform: scale(1.04); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body {
+    @apply bg-background font-sans text-text antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3 { @apply font-extrabold text-foreground; letter-spacing: -0.035em; line-height: 1.05; }
+  :focus-visible { @apply rounded-sm outline-2 outline-offset-2 outline-copper; }
+}
+
+@utility container-page {
+  width: min(1240px, 100% - 2 * max(4.5vw, 16px));
+  margin-inline: auto;
+}
+
+@utility eyebrow {
+  @apply text-[13px] font-bold tracking-[0.22em] text-copper uppercase;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
