@@ -11,7 +11,10 @@ export interface CartItem {
 interface CartValue {
   items: CartItem[];
   count: number;
+  subtotal: number;
   add: (item: CartItem) => void;
+  setQty: (id: string, qty: number) => void;
+  remove: (id: string) => void;
   toast: string | null;
 }
 
@@ -34,11 +37,27 @@ export function CartProvider({ children }: { children: ReactNode }) {
     timer.current = window.setTimeout(() => setToast(null), 2600);
   }, []);
 
+  const setQty = useCallback((id: string, qty: number) => {
+    setItems((prev) => prev.map((i) => (i.id === id ? { ...i, qty } : i)));
+  }, []);
+
+  const remove = useCallback((id: string) => {
+    setItems((prev) => prev.filter((i) => i.id !== id));
+  }, []);
+
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const value = useMemo(
-    () => ({ items, count: items.reduce((n, i) => n + i.qty, 0), add, toast }),
-    [items, add, toast]
+    () => ({
+      items,
+      count: items.reduce((n, i) => n + i.qty, 0),
+      subtotal: items.reduce((n, i) => n + i.price * i.qty, 0),
+      add,
+      setQty,
+      remove,
+      toast,
+    }),
+    [items, add, setQty, remove, toast]
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

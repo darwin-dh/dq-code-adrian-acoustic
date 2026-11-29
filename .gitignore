@@ -2,3 +2,5 @@ node_modules
 dist
 *.local
 .DS_Store
+# El proyecto usa yarn (yarn.lock)
+package-lock.json

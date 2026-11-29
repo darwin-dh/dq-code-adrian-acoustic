@@ -5,10 +5,10 @@ Sitio de Adrian Acoustics con **React 19, TypeScript, Vite, Tailwind CSS v4 y co
 ## Cómo correrlo
 
 ```bash
-npm install
-npm run dev        # http://localhost:5173
-npm run typecheck  # revisa tipos
-npm run build      # producción en /dist
+yarn install
+yarn dev         # http://localhost:5173
+yarn typecheck   # revisa tipos
+yarn build       # producción en /dist
 ```
 
 ## Stack y por qué

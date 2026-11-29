@@ -11,17 +11,19 @@ Sitio web en **español** de Adrian Acoustics: altavoces que también son macete
 
 ## Comandos
 
+Gestor de paquetes: **yarn** (v1, `yarn.lock`). No usar npm: crea `package-lock.json` y reescribe `yarn.lock`.
+
 ```bash
-npm install
-npm run dev        # http://localhost:5173
-npm run typecheck  # tsc -b --noEmit (debe pasar siempre antes de commitear)
-npm run build
+yarn install
+yarn dev         # http://localhost:5173
+yarn typecheck   # tsc -b --noEmit (debe pasar siempre antes de commitear)
+yarn build
 ```
 
 ## Estructura
 
 - `src/pages/`: `home`, `products` (/productos), `product` (/productos/:slug), `accessories` (/accesorios), `accessory` (/accesorios/:slug), `about` (/nosotros), `contact` (/contacto), `not-found`
-- `src/components/layout/`: `header`, `footer`, `layout` (incluye ScrollToTop y Toast), `cta-banner`
+- `src/components/layout/`: `header`, `footer`, `layout` (incluye ScrollToTop y Toast), `cta-banner`, `cart-sheet` (panel del carrito, `<dialog>` nativo)
 - `src/components/product/`: `catalog` (filtros + buscador), `product-card`, `product-gallery` (con zoom)
 - `src/components/ui/`: `button`, `badge`, `card`, `breadcrumb`, `line-caption`, `option-group`, `quantity-input`, `swatch-picker`, `tabs`
 - `src/data/`: `products.ts`, `company.ts`, `types.ts`. **Todo el contenido vive aquí, no en los componentes.**
@@ -52,6 +54,6 @@ npm run build
 
 - Reemplazar fotos temporales por las reales
 - Conectar el formulario de contacto (`src/pages/contact.tsx`; ahora solo simula el envío)
-- Checkout del carrito (y vista del carrito: el botón del header aún no abre nada)
+- Checkout del carrito: el panel del carrito (`cart-sheet.tsx`) existe, pero su botón "Consultar pedido" lleva a /contacto
 - Especificaciones de los productos que no son Gala
 - Logos de marcas en Nosotros (ahora son texto; campo `logo` en `src/data/company.ts`)

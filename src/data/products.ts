@@ -8,6 +8,19 @@ const standardFinishes: Finish[] = [
   { name: 'Gris', color: '#a9adb2' },
 ];
 
+const stand: Accessory = {
+  slug: 'stand',
+  name: 'Stand',
+  eyebrow: 'Soporte para altavoz',
+  description: 'Un complemento para integrar tu altavoz en el espacio.',
+  price: 499.99,
+  gallery: [
+    { src: '/img/stand-1.jpg', alt: 'Dos soportes Stand negros' },
+    { src: '/img/stand-2.jpg', alt: 'Soporte Stand de perfil' },
+  ],
+  compatibility: 'Consulta el modelo de tu altavoz',
+};
+
 export const products: Product[] = [
   {
     slug: 'gala',
@@ -87,12 +100,13 @@ export const products: Product[] = [
       { name: 'Crema', color: '#f6e3a3' },
     ],
   },
+  // Tarjeta del catálogo para el Stand. Precio y nombre salen del accesorio (una sola fuente).
   {
-    slug: 'stand',
-    name: 'Stand',
+    slug: stand.slug,
+    name: stand.name,
     category: 'Accesorio',
     description: 'Base estable y elegante para tu instalación de audio y diseño.',
-    price: 499.99,
+    price: stand.price,
     image: '/img/stand.jpg',
     alt: 'Soporte Stand negro',
     badge: 'Accesorio',
@@ -100,22 +114,15 @@ export const products: Product[] = [
 ];
 
 export const accessories: Accessory[] = [
-  {
-    slug: 'stand',
-    name: 'Stand',
-    eyebrow: 'Soporte para altavoz',
-    description: 'Un complemento para integrar tu altavoz en el espacio.',
-    price: 499.99,
-    gallery: [
-      { src: '/img/stand-1.jpg', alt: 'Dos soportes Stand negros' },
-      { src: '/img/stand-2.jpg', alt: 'Soporte Stand de perfil' },
-    ],
-    compatibility: 'Consulta el modelo de tu altavoz',
-  },
+  stand,
   {
     slug: 'cable-para-altavoces',
     name: 'Cable para altavoces',
     eyebrow: 'Cableado',
+    intro: {
+      title: 'Conecta cada detalle.',
+      text: 'Elige la longitud y la versión para tu instalación.',
+    },
     description: 'Cable 12 AWG con conectores banana instalados.',
     price: 99,
     tags: ['Uso exterior'],
@@ -139,3 +146,7 @@ export const accessories: Accessory[] = [
 
 export const getProduct = (slug?: string) => products.find((p) => p.slug === slug);
 export const getAccessory = (slug?: string) => accessories.find((a) => a.slug === slug);
+
+/** Los accesorios que aparecen en el catálogo (Stand) enlazan a su ficha de accesorio. */
+export const isAccessory = (slug?: string) => accessories.some((a) => a.slug === slug);
+export const productHref = (p: Product) => (isAccessory(p.slug) ? `/accesorios/${p.slug}` : `/productos/${p.slug}`);

@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { buttonVariants } from '@/components/ui/button';
+import { ArrowRight, ArrowUpRight, ShoppingBag } from 'lucide-react';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { QuantityInput } from '@/components/ui/quantity-input';
 import { ProductGallery } from '@/components/product/product-gallery';
 import { CtaBanner } from '@/components/layout/cta-banner';
 import { accessories } from '@/data/products';
+import { useCart } from '@/context/cart';
 import { formatPrice } from '@/lib/utils';
 import type { Accessory } from '@/data/types';
 
@@ -52,6 +53,7 @@ export default function AccessoriesPage() {
 }
 
 function AccessoryRow({ item }: { item: Accessory }) {
+  const { add } = useCart();
   const [qty, setQty] = useState(1);
   const hasVariants = Boolean(item.variants);
   return (
@@ -71,11 +73,23 @@ function AccessoryRow({ item }: { item: Accessory }) {
         </dl>
 
         <div className="mt-5 flex flex-wrap gap-5">
-          {!hasVariants && <QuantityInput value={qty} onChange={setQty} />}
-          <Link to={hasVariants ? `/accesorios/${item.slug}` : '/contacto'} className={buttonVariants({ size: 'lg', className: 'min-w-[220px] flex-1 text-lg' })}>
-            {hasVariants ? 'Elegir longitud y versión' : 'Consultar disponibilidad'}
-            <ArrowUpRight className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
+          {hasVariants ? (
+            <Link to={`/accesorios/${item.slug}`} className={buttonVariants({ size: 'lg', className: 'min-w-[220px] flex-1 text-lg' })}>
+              Elegir longitud y versión
+              <ArrowUpRight className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          ) : (
+            <>
+              <QuantityInput value={qty} onChange={setQty} />
+              <Button
+                size="lg"
+                className="min-w-[200px] flex-1 text-lg"
+                onClick={() => add({ id: item.slug, name: item.name, price: item.price, qty })}
+              >
+                <ShoppingBag className="!size-5" /> Añadir al carrito
+              </Button>
+            </>
+          )}
         </div>
         <Link to="/contacto" className="group mt-4 inline-flex items-center gap-2 border-b border-copper pb-0.5 text-[15px] font-medium text-copper">
           Consultar compatibilidad <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />

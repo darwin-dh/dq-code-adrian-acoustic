@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, Search, ShoppingBag, X } from 'lucide-react';
 import { useCart } from '@/context/cart';
 import { cn } from '@/lib/utils';
+import { CartSheet } from './cart-sheet';
 
 const links = [
   { to: '/', label: 'Inicio', end: true },
@@ -15,6 +16,7 @@ const links = [
 export function Header() {
   const { count } = useCart();
   const [open, setOpen] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -33,11 +35,13 @@ export function Header() {
         </Link>
 
         <nav
+          id="main-nav"
           aria-label="Principal"
           className={cn(
             'mx-auto flex gap-1',
-            'max-lg:absolute max-lg:inset-x-0 max-lg:top-[76px] max-lg:m-0 max-lg:flex-col max-lg:gap-0 max-lg:border-b max-lg:border-border max-lg:bg-white max-lg:px-[max(4.5vw,16px)] max-lg:pt-2 max-lg:pb-4 max-lg:transition-[clip-path] max-lg:duration-300',
-            open ? 'max-lg:[clip-path:inset(0)]' : 'max-lg:[clip-path:inset(0_0_100%_0)]'
+            'max-lg:absolute max-lg:inset-x-0 max-lg:top-[76px] max-lg:m-0 max-lg:flex-col max-lg:gap-0 max-lg:border-b max-lg:border-border max-lg:bg-white max-lg:px-[max(4.5vw,16px)] max-lg:pt-2 max-lg:pb-4 max-lg:transition-[clip-path,visibility] max-lg:duration-300',
+            // `invisible` saca los enlaces del orden de tabulación y de los lectores de pantalla cuando el menú está cerrado
+            open ? 'max-lg:visible max-lg:[clip-path:inset(0)]' : 'max-lg:invisible max-lg:[clip-path:inset(0_0_100%_0)]'
           )}
         >
           {links.map((l) => (
@@ -69,27 +73,34 @@ export function Header() {
             <Search className="size-5" />
           </button>
           <button
-            aria-label={`Carrito, ${count} ${count === 1 ? "producto" : "productos"}`}
+            onClick={() => setCartOpen(true)}
+            aria-haspopup="dialog"
+            aria-label={`Carrito, ${count} ${count === 1 ? 'producto' : 'productos'}`}
             className="relative grid size-11 cursor-pointer place-items-center rounded-full text-foreground transition-colors hover:bg-muted"
           >
             <ShoppingBag className="size-[22px]" />
-            <span
-              key={count}
-              className="absolute top-1.5 right-0 grid h-5 min-w-5 animate-fade-up place-items-center rounded-full border-2 border-white bg-copper px-1 text-[11px] font-bold text-white"
-            >
-              {count}
-            </span>
+            {count > 0 && (
+              <span
+                key={count}
+                aria-hidden="true"
+                className="absolute top-1.5 right-0 grid h-5 min-w-5 animate-fade-up place-items-center rounded-full border-2 border-white bg-copper px-1 text-[11px] font-bold text-white"
+              >
+                {count}
+              </span>
+            )}
           </button>
           <button
             onClick={() => setOpen((o) => !o)}
             aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={open}
+            aria-controls="main-nav"
             className="grid size-11 cursor-pointer place-items-center rounded-full text-foreground hover:bg-muted lg:hidden"
           >
             {open ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>
         </div>
       </div>
+      <CartSheet open={cartOpen} onClose={() => setCartOpen(false)} />
     </header>
   );
 }

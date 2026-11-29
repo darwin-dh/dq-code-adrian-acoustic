@@ -38,6 +38,8 @@ export interface Accessory {
   slug: string;
   name: string;
   eyebrow: string;
+  /** Encabezado de la ficha (/accesorios/:slug). Si falta, el título de la ficha es el nombre. */
+  intro?: { title: string; text: string };
   description: string;
   price: number;
   gallery: ProductImage[];

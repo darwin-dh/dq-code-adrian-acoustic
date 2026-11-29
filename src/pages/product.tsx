@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ShoppingBag, Volume2, Weight, Zap } from 'lucide-react';
 import { Breadcrumb } from '@/components/ui/breadcrumb';
 import { Button } from '@/components/ui/button';
@@ -8,9 +8,10 @@ import { SwatchPicker } from '@/components/ui/swatch-picker';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ProductGallery } from '@/components/product/product-gallery';
 import { CtaBanner } from '@/components/layout/cta-banner';
-import { getProduct } from '@/data/products';
+import { getProduct, isAccessory } from '@/data/products';
 import { useCart } from '@/context/cart';
 import { formatPrice } from '@/lib/utils';
+import type { Product } from '@/data/types';
 import NotFoundPage from './not-found';
 
 const highlightIcon = { power: Zap, weight: Weight, ways: Volume2 } as const;
@@ -18,11 +19,18 @@ const highlightIcon = { power: Zap, weight: Weight, ways: Volume2 } as const;
 export default function ProductPage() {
   const { slug } = useParams();
   const product = getProduct(slug);
-  const { add } = useCart();
-  const [qty, setQty] = useState(1);
-  const [finish, setFinish] = useState(product?.finishes?.at(-1)?.name ?? '');
 
   if (!product) return <NotFoundPage />;
+  // El Stand vive en el catálogo pero su ficha es la de accesorios
+  if (isAccessory(product.slug)) return <Navigate to={`/accesorios/${product.slug}`} replace />;
+  // `key` reinicia acabado, cantidad y galería al pasar de un producto a otro
+  return <ProductDetail key={product.slug} product={product} />;
+}
+
+function ProductDetail({ product }: { product: Product }) {
+  const { add } = useCart();
+  const [qty, setQty] = useState(1);
+  const [finish, setFinish] = useState(product.finishes?.at(-1)?.name ?? '');
 
   const gallery = product.gallery ?? [{ src: product.image, alt: product.alt }];
   const canBuy = product.price !== undefined && !product.comingSoon;
@@ -79,7 +87,7 @@ export default function ProductPage() {
               className="min-w-[200px] flex-1 text-lg"
               disabled={!canBuy}
               onClick={() =>
-                add({ id: `${product.slug}-${finish}`, name: product.name, option: finish || undefined, price: product.price!, qty })
+                add({ id: finish ? `${product.slug}-${finish}` : product.slug, name: product.name, option: finish || undefined, price: product.price!, qty })
               }
             >
               <ShoppingBag className="!size-5" /> Añadir al carrito

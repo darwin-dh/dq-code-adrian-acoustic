@@ -11,36 +11,48 @@ import { CtaBanner } from '@/components/layout/cta-banner';
 import { getAccessory } from '@/data/products';
 import { useCart } from '@/context/cart';
 import { cn, formatPrice } from '@/lib/utils';
+import type { Accessory } from '@/data/types';
 import NotFoundPage from './not-found';
 
 export default function AccessoryPage() {
   const { slug } = useParams();
   const item = getAccessory(slug);
+  if (!item) return <NotFoundPage />;
+  // `key` reinicia opciones, cantidad y galería al pasar de un accesorio a otro
+  return <AccessoryDetail key={item.slug} item={item} />;
+}
+
+function AccessoryDetail({ item }: { item: Accessory }) {
   const { add } = useCart();
-  const v = item?.variants;
+  const v = item.variants;
   const [length, setLength] = useState(v?.lengths[0] ?? '');
   const [version, setVersion] = useState(v?.versions[0] ?? '');
   const [qty, setQty] = useState(1);
 
-  if (!item) return <NotFoundPage />;
-
   const price = v ? v.prices[length][version] : item.price;
   const option = v ? `${length} · Versión ${version}` : undefined;
+  // Sin `intro` en los datos, el nombre del accesorio es el título de la página
+  const NameTag = item.intro ? 'h2' : 'h1';
 
   return (
     <>
       <div className="container-page pt-6">
         <Breadcrumb items={[{ label: 'Inicio', to: '/' }, { label: 'Accesorios', to: '/accesorios' }, { label: item.name }]} />
-        <p className="eyebrow mt-6">Accesorios</p>
-        <h1 className="mt-1 text-[clamp(40px,4.6vw,60px)]">Conecta cada detalle.</h1>
-        <p className="mt-2 text-xl">Elige la longitud y la versión para tu instalación.</p>
+        {item.intro && (
+          <>
+            <p className="eyebrow mt-6">Accesorios</p>
+            <h1 className="mt-1 text-[clamp(40px,4.6vw,60px)]">{item.intro.title}</h1>
+            <p className="mt-2 text-xl">{item.intro.text}</p>
+          </>
+        )}
       </div>
 
       <section className="container-page grid gap-8 pt-8 lg:grid-cols-[1fr_1fr]">
         <ProductGallery images={item.gallery} aspect="aspect-[536/484]" />
 
         <div className="self-start rounded-lg border border-input bg-white/60 p-[clamp(20px,2.4vw,28px)]">
-          <h2 className="text-[clamp(30px,3vw,38px)]">{item.name}</h2>
+          {!item.intro && <p className="eyebrow mb-2">{item.eyebrow}</p>}
+          <NameTag className="text-[clamp(30px,3vw,38px)]">{item.name}</NameTag>
           <p className="mt-1 text-[17px]">{item.description}</p>
           {item.tags?.map((t) => (
             <Badge key={t} variant="soft" className="mt-3 px-4 py-1.5 text-[15px] font-medium">
@@ -71,7 +83,7 @@ export default function AccessoryPage() {
             <Button
               size="lg"
               className="min-w-[200px] flex-1 text-lg"
-              onClick={() => add({ id: `${item.slug}-${length}-${version}`, name: item.name, option, price, qty })}
+              onClick={() => add({ id: v ? `${item.slug}-${length}-${version}` : item.slug, name: item.name, option, price, qty })}
             >
               <ShoppingBag className="!size-5" /> Añadir al carrito
             </Button>
@@ -130,7 +142,11 @@ export default function AccessoryPage() {
         </section>
       )}
 
-      <CtaBanner title="¿Qué opción necesitas?" text="Te ayudamos a elegir la longitud y revisar la compatibilidad." action="Recibir asesoría" to="/contacto" />
+      {v ? (
+        <CtaBanner title="¿Qué opción necesitas?" text="Te ayudamos a elegir la longitud y revisar la compatibilidad." action="Recibir asesoría" to="/contacto" />
+      ) : (
+        <CtaBanner title="¿Necesitas ayuda para elegir?" action="Recibir asesoría" to="/contacto" />
+      )}
     </>
   );
 }
